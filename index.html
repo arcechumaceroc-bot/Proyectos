@@ -82,7 +82,7 @@
   const happyDog = document.getElementById("happyDog");
   let size = 1;
 
-  //El botón NO se mueve solo al acercar el mouse
+  // Botón NO se mueve
   noBtn.addEventListener("click", moveButton);
 
   function moveButton() {
@@ -94,17 +94,23 @@
     noBtn.style.transform = `scale(${size})`;
     if (size < 0.4) noBtn.textContent = "🥺";
   }
-  yesBtn.addEventListener("click", () => {
-  document.querySelector(".buttons").style.display = "none";
-  sadDog.style.display = "none";
-  message.style.display = "block";
-  happyDog.style.display = "block";
 
-  // ➤ Agrega estas dos líneas:
-  document.querySelector("h1").style.display = "none";
-  document.querySelector("h3").style.display = "none";
-});
+  // Botón SÍ abre WhatsApp + muestra mensaje
+  yesBtn.addEventListener("click", () => {
+    document.querySelector(".buttons").style.display = "none";
+    sadDog.style.display = "none";
+    document.querySelector("h1").style.display = "none";
+    document.querySelector("h3").style.display = "none";
+    message.style.display = "block";
+    happyDog.style.display = "block";
+
+    // Abrir WhatsApp
+    const phone = "59175656186"; // Número sin +
+    const text = encodeURIComponent("Sí, te perdono 💖");
+    window.location.href = `https://wa.me/${phone}?text=${text}`;
+  });
 </script>
+
 
 </body>
 </html>
